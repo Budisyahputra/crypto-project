@@ -1,0 +1,29 @@
+{$SITE_DOMAIN::80} {
+    encode gzip zstd
+
+    # API & WebSocket proxy to FastAPI backend
+    handle /api/* {
+        reverse_proxy api:8000
+    }
+
+    handle /ws/* {
+        reverse_proxy api:8000
+    }
+
+    handle /health {
+        reverse_proxy api:8000
+    }
+
+    handle /docs* {
+        reverse_proxy api:8000
+    }
+
+    handle /openapi.json {
+        reverse_proxy api:8000
+    }
+
+    # Everything else to Next.js frontend
+    handle {
+        reverse_proxy web:3000
+    }
+}
